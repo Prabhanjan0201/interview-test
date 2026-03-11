@@ -1,0 +1,45 @@
+<form [formGroup]="form" (ngSubmit)="submitForm()">
+
+    <div>
+        <label>Name</label>
+        <input type="text" formControlName="name">
+    </div>
+
+    <br>
+
+    <div>
+        <label>Contact Method</label>
+        <select formControlName="contactMethod">
+            <option value="email">Email</option>
+            <option value="phone">Phone</option>
+        </select>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Email</label>
+        <input type="text" formArrayName="email">
+    </div>
+    <br>
+
+    <div>
+        <label>Phone</label>
+        <input type="text" formControlName="phone">
+        <div *ngIf="form.get('phone')?.touched && form.get('phone')?.invalid">
+
+            <small *ngIf="form.get('phone')?.errors?.['required']">
+                Phone number is required
+            </small>
+
+            <small *ngIf="form.get('phone')?.errors?.['pattern']">
+                Enter a valid 10 digit phone number
+            </small>
+
+        </div>
+    </div>
+
+    <br>
+    <button type="submit">Submit</button>
+
+</form>
