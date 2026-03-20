@@ -1,0 +1,17 @@
+<div class="typeahead-container" appClickOutside (appClickOutside)="closeDropdown()">
+  <input
+    type="text"
+    placeholder="Search users..."
+    [formControl]="text"
+    autocomplete="off"
+  />
+
+  <ul class="dropdown" *ngIf="showdropDown">
+    <li
+      *ngFor="let item of results"
+      (click)="selectedItem(item)"
+      [innerHTML]="item"
+    >
+    </li>
+  </ul>
+</div>

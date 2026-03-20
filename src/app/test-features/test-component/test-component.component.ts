@@ -11,22 +11,23 @@ import { Observable } from 'rxjs';
   styleUrl: './test-component.component.scss'
 })
 export class TestComponentComponent  implements OnInit{
-  message$!:Observable<string>
+  message$!:Observable<string | null>
+  users$!:Observable<any>
   constructor(private service : UserService,private router: Router){}
   
   ngOnInit(): void {
+    console.log('Component1 loaded');
     this.message$ = this.service.changedMsg$;
-    const obs = new Observable(observer => {
-      observer.next(1);
-      observer.next(2);
-
-      observer.complete();
-    });
-    obs.subscribe(val => console.log('val',val))
+    this.service.sendSubjectMsg();
   }
 
   sendBehaviourMsg(){
     this.service.sendBehaviourMsg('Hi from BehaviourMsg');
+    this.router.navigate(['/use']);
+  }
+
+  onRefreshClick() {
+    this.service.sendSubjectMsg();
     this.router.navigate(['/use']);
   }
 }

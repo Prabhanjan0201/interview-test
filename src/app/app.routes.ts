@@ -17,6 +17,10 @@ export const routes:Routes= [
     {
         path:"common-forms",
         loadComponent:()=>import('./test-features/common-form/common-form.component').then(c => c.CommonFormComponent)
+    },
+        {
+        path:"type",
+        loadComponent:()=>import('./test-features/typeahead/typeahead.component').then(c => c.TypeaheadComponent)
     }
 
 ]

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../../test-service/user.service';
 import { CommonModule } from '@angular/common';
-import { Observable } from 'rxjs';
+import { filter, Observable, Subscription } from 'rxjs';
 import { FormBuilder, FormGroup } from '@angular/forms';
 
 @Component({
@@ -13,24 +13,37 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 })
 export class UseComponentComponent  implements OnInit{
   
-  message = '';
+  message:string | null = '';
   form!: FormGroup;
+  sub!:Subscription;
 
   constructor(private service : UserService, private fb:FormBuilder){}
-  
+
   ngOnInit(): void {
-    this.service.changedMsg$.subscribe((msg:string)=>{
+    this.service.changedMsg$
+    .pipe(filter(msg => msg !== null))
+    .subscribe(msg =>{
+      console.log(msg);
       this.message = msg;
-      console.log('msg',msg);
     });
+
+    this.sub = this.service.neMsg$.subscribe(()=>{
+      this.loadRef();
+    })
 
     this.form = this.fb.group({
-      name:[''],
-      contactmethod:['email'],
-      phone:['']
+      name: [''],
+      contactmethod: ['email'],
+      phone: ['']
     });
 
-    this.form
+    this.service.replayMsg$.subscribe(user =>{
+      console.log("User",user)
+    })
+  }
+
+  loadRef(){
+    console.log('...component2')
   }
 
 

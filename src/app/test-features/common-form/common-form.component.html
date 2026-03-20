@@ -1,26 +1,24 @@
-<form [formGroup]="form">
+<form [formGroup]="form" (ngSubmit)="OnSubmit()">
 
   <div *ngFor="let field of formConfig">
 
     <label>{{ field.label }}</label>
 
-    <input
-      [type]="field.type"
-      [formControlName]="field.name"
-    />
+    <input [type]="field.type" [formControlName]="field.name" />
 
     <div *ngIf="form.get(field.name)?.touched && form.get(field.name)?.invalid">
-        <small *ngIf="form.get(field.name)?.errors?.['required']">
-            {{field.name}} is required
-        </small>
-    
-        <small *ngIf="form.get(field.name)?.errors?.['email']">
-            Email is required
-        </small>
+      <small *ngIf="form.get(field.name)?.errors?.['required']">
+        {{field.label}} is required
+      </small>
 
-        <small *ngIf="form.get(field.name)?.errors?.['minlength']">
-            Minimum char length is 6
-        </small>
+      <small *ngIf="form.get(field.name)?.errors?.['email']">
+        Email is required
+      </small>
+
+      <small *ngIf="form.get(field.name)?.errors?.['minlength']">
+        Minimum char length is 6
+      </small>
     </div>
   </div>
+  <button type="submit">Submit</button>
 </form>

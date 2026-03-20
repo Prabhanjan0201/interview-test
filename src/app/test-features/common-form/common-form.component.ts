@@ -33,4 +33,11 @@ export class CommonFormComponent implements OnInit{
     })
   }
 
+  OnSubmit(){
+    console.log(this.form.value);
+    setTimeout(()=>{
+      this.form.reset();
+    },5000)
+  }
+
 }
